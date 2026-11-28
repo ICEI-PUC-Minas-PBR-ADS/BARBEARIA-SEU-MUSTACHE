@@ -1,77 +1,69 @@
-### 3.3.1 Processo 1 – NOME DO PROCESSO
+### 3.3.1 Processo 1 – Divulgação e Captação de Clientes (AS-IS)
 
-_Apresente aqui uma descrição detalhada do processo, informando onde ele acontece, quem participa, início, fim, tarefas e produtos do processo._
-
-_Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN._
+Este processo representa a situação atual de divulgação e captação de clientes da Barbearia Seu Mustache, realizada de forma informal pelas redes sociais e pelo aplicativo externo de agendamento. Participam do fluxo o **Barbeiro** e o **Cliente**. O processo inicia-se quando o barbeiro realiza uma divulgação simples (no Instagram ou boca a boca) e encerra-se após a decisão e o eventual registro do agendamento no aplicativo externo, sem qualquer coleta estruturada de dados de origem ou fidelização.
 
 ##### 3.3.1.1 Modelagem BPMN
 
-![Exemplo de um Modelo BPMN do PROCESSO 1](../images/process.png "Modelo BPMN do Processo 1.")
+![BPMN 1 - Divulgação e Captação AS-IS](../imagem/bpmn-1-divulgacao-as-is.png "Modelo BPMN do Processo 1 - AS-IS.")
 
 ##### 3.3.1.2 Detalhamento das atividades do usuário (user tasks)
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 1._ 
-_Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+**Realizar divulgação no Instagram / Boca a boca**
 
-_Os tipos de dados a serem utilizados são:_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| descricao_postagem | Área de texto | Publicação esporádica no Instagram sem calendário editorial | - |
+| midia_divulgacao | Imagem | Imagem simples ou gerada por IA | - |
 
-_* **Área de texto** - campo texto de múltiplas linhas_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Publicar / Divulgar | Conhece a barbearia e demonstra interesse | default |
 
-_* **Caixa de texto** - campo texto de uma linha_
+**Conhece a barbearia e demonstra interesse**
 
-_* **Número** - campo numérico_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| canal_contato | Seleção única | Instagram ou indicação boca a boca | - |
 
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Acessar link / aplicativo | Acessar aplicativo para agendamento | default |
 
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
+**Acessar aplicativo para agendamento**
 
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| acesso_app | Link | Redirecionamento manual para o app externo de reservas | - |
 
-_* **Imagem** - campo contendo uma imagem_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Abrir aplicativo | Selecionar serviço, barbeiro, data e horário | default |
 
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
+**Selecionar serviço, barbeiro, data e horário**
 
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| servico | Seleção única | Obrigatório; lista de serviços do app externo | - |
+| barbeiro | Seleção única | Obrigatório; profissional disponível | - |
+| data_hora | Data e Hora | Obrigatório; conforme disponibilidade na agenda | - |
 
-_* **Arquivo** - campo de upload de documento_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Confirmar agendamento | Confirmar e registrar agendamento (Gateway = Sim) | default |
+| Cancelar / Desistir | Encerrar agendamento (Gateway = Não) | cancel |
 
-_* **Link** - campo que armazena uma URL_
+**Encerrar agendamento**
 
-_* **Tabela** - campo formado por uma matriz de valores_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| motivo_desistencia | Caixa de texto | Não registrado pelo estabelecimento atualmente | - |
 
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Fechar aplicativo | Processo Encerrado | cancel |
 
-**Nome da atividade 1**
+##### 3.3.1.3 Wireframes (user tasks)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
-
-
-**Nome da atividade 2**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-##### 3.3.1.3 Wireframes (user tasks) 
-
-
-
+*Processo atual (AS-IS) executado externamente via Instagram e aplicativo de terceiros, sem telas próprias da plataforma web.*
