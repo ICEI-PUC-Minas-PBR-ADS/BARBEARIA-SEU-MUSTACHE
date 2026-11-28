@@ -21,7 +21,12 @@ Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo de
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+Front (HTML/CSS/JS puro) e backend em Node.js com banco SQLite embutido. Sem npm install: não há dependências externas.
+
+Requisito: Node 22.13 ou mais novo (node -v).
+Rodar
+npm start
+
 
 # Documentação
 
