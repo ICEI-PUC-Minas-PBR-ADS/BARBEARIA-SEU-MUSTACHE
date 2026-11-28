@@ -1,77 +1,56 @@
-### 3.3.1 Processo 4 – NOME DO PROCESSO
+### 3.3.4 Processo 4 – Controle Financeiro (TO-BE)
 
-_Apresente aqui uma descrição detalhada do processo, informando onde ele acontece, quem participa, início, fim, tarefas e produtos do processo._
+Este processo representa o fluxo futuro do controle financeiro integrado ao painel administrativo da plataforma web da Barbearia Seu Mustache. Participam do processo o **Cliente**, o **Sistema** e o **Financeiro (Administrador/Barbeiro)**. O fluxo inicia-se com a conclusão do atendimento e pagamento do cliente, seguindo para o registro estruturado do atendimento e das despesas no painel, persistência em banco de dados, atualização automática de receitas e despesas e geração de indicadores em tempo real no dashboard e nos relatórios gerenciais.
 
-_Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN._
+##### 3.3.4.1 Modelagem BPMN
 
-##### 3.3.1.1 Modelagem BPMN
+![BPMN 4 - Controle Financeiro TO-BE](../imagem/bpmn-4-financeiro-to-be.png.png "Modelo BPMN do Processo 4 - TO-BE.")
 
-![Exemplo de um Modelo BPMN do PROCESSO 1](../images/process.png "Modelo BPMN do Processo 1.")
-
-##### 3.3.1.2 Detalhamento das atividades do usuário (user tasks)
+##### 3.3.4.2 Detalhamento das atividades do usuário (user tasks)
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 1._ 
-_Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+**Realiza atendimento concluído e Efetua pagamento**
 
-_Os tipos de dados a serem utilizados são:_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| cliente | Seleção única | Obrigatório; cliente cadastrado ou avulso | - |
+| servico | Seleção única | Obrigatório; vinculado ao catálogo de serviços | - |
+| barbeiro | Seleção única | Obrigatório; vinculado ao percentual de comissão | - |
+| forma_pagamento | Seleção única | Obrigatório (Pix, Cartão, Dinheiro) | - |
+| status_pagamento | Seleção única | Pago, Pendente ou Cancelado | Pago |
 
-_* **Área de texto** - campo texto de múltiplas linhas_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Registrar venda | Sistema registra cliente, origem e fidelidade | default |
 
-_* **Caixa de texto** - campo texto de uma linha_
+**Registra dados do atendimento e cadastra despesas**
 
-_* **Número** - campo numérico_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| tipo_movimentacao | Seleção única | Entrada ou Saída (Despesa) | - |
+| categoria_financeira | Seleção única | Obrigatório (ex.: Atendimentos, Aluguel, Energia, Internet) | - |
+| descricao | Caixa de texto | Obrigatório; mínimo de 3 caracteres | - |
+| valor | Número | Obrigatório; formato monetário (R$ > 0) | - |
+| data_vencimento_pagamento | Data | Obrigatório (dd-mm-aaaa) | Data atual |
 
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Salvar movimentação | Atualiza receitas e despesas | default |
+| Cancelar | Volta para listagem financeira | cancel |
 
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
+**Visualiza receitas e despesas / Dashboard e Relatórios**
 
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| filtro_periodo | Seleção única | Últimos 7 dias, Mensal ou Período personalizado | Últimos 7 dias |
+| indicadores_gerenciais | Tabela | Faturamento, Despesas, Lucro líquido, Ticket médio e Comissões | - |
+| contas_a_pagar | Tabela | Lista de despesas próximas do vencimento com alerta visual | - |
 
-_* **Imagem** - campo contendo uma imagem_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Filtrar / Exportar relatório | Fim do Processo 4 | default |
 
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
+##### 3.3.4.3 Wireframes (user tasks)
 
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
-
-_* **Arquivo** - campo de upload de documento_
-
-_* **Link** - campo que armazena uma URL_
-
-_* **Tabela** - campo formado por uma matriz de valores_
-
-
-**Nome da atividade 1**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
-
-
-**Nome da atividade 2**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-##### 3.3.1.3 Wireframes (user tasks) 
-
-
-
+As telas administrativas correspondentes às atividades deste processo (Dashboard, Financeiro, Caixa e Vendas, e Relatórios) estão detalhadas na seção [6. Interface do Sistema](../6-Interface-Sistema.md).
