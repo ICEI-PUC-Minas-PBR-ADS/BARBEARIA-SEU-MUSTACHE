@@ -1,38 +1,102 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="01-Documentação de Contexto.md"> Documentação de Contexto</a></span>
+# Especificações do Projeto
 
-Definição do problema e ideia de solução a partir da perspectiva do usuário. É composta pela definição do  diagrama de personas, histórias de usuários, requisitos funcionais e não funcionais além das restrições do projeto.
-
-Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
+Esta seção apresenta a definição do projeto sob a perspectiva dos usuários da Barbearia Seu Mustache, transformando as necessidades identificadas durante o levantamento do problema em requisitos para o desenvolvimento do software. Para isso, serão utilizadas técnicas de análise de requisitos e modelagem centrada no usuário, incluindo personas, histórias de usuário, requisitos funcionais, requisitos não funcionais e restrições do projeto. Esses artefatos servirão como base para orientar o desenvolvimento da solução e garantir seu alinhamento com as necessidades do negócio.
 
 ## Personas
 
-Pedro Paulo tem 26 anos, é arquiteto recém-formado e autônomo. Pensa em se desenvolver profissionalmente através de um mestrado fora do país, pois adora viajar, é solteiro e sempre quis fazer um intercâmbio. Está buscando uma agência que o ajude a encontrar universidades na Europa que aceitem alunos estrangeiros.
+# Personas
 
-Enumere e detalhe as personas da sua solução. Para tanto, baseie-se tanto nos documentos disponibilizados na disciplina e/ou nos seguintes links:
+## Persona 1 – Proprietário da Barbearia
 
-> **Links Úteis**:
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Hotmart](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [Mapa de Empatia](https://resultadosdigitais.com.br/blog/mapa-da-empatia/)
-> - [Mapa de Stalkeholders](https://www.racecomunicacao.com.br/blog/como-fazer-o-mapeamento-de-stakeholders/)
->
-Lembre-se que você deve ser enumerar e descrever precisamente e personalizada todos os clientes ideais que sua solução almeja.
+**Nome:** Marcelo Silva  
+**Idade:** 38 anos  
+**Profissão:** Barbeiro e proprietário
 
+Marcelo é responsável pela administração da Barbearia Seu Mustache. Além de realizar atendimentos, ele gerencia as finanças, divulga os serviços nas redes sociais e mantém contato com os clientes. Possui conhecimento intermediário em tecnologia e utiliza frequentemente aplicativos como WhatsApp, Instagram e internet banking.
+
+**Objetivos:**
+- Organizar melhor as informações do negócio.
+- Acompanhar resultados financeiros.
+- Melhorar o relacionamento com os clientes.
+
+**Dores:**
+- Informações dispersas em diferentes plataformas.
+- Dificuldade para acompanhar o desempenho da empresa.
+- Pouco controle sobre indicadores do negócio.
+
+---
+
+## Persona 2 – Barbeiro Colaborador
+
+**Nome:** Gabriel Santos  
+**Idade:** 25 anos  
+**Profissão:** Barbeiro
+
+Gabriel atua diretamente no atendimento aos clientes e utiliza tecnologias digitais principalmente por meio do smartphone. Busca praticidade no acesso às informações necessárias para o trabalho e prefere ferramentas simples e intuitivas.
+
+**Objetivos:**
+- Facilitar a rotina de atendimento.
+- Ter acesso rápido às informações dos clientes.
+- Reduzir tarefas administrativas manuais.
+
+**Dores:**
+- Falta de organização das informações.
+- Dependência de diferentes canais para obter dados.
+- Dificuldade em acompanhar atividades do dia a dia.
+
+---
+
+## Persona 3 – Cliente da Barbearia
+
+**Nome:** Lucas Oliveira  
+**Idade:** 27 anos  
+**Profissão:** Analista Administrativo
+
+Lucas é um cliente que utiliza frequentemente serviços digitais em seu cotidiano. Está acostumado a obter informações rapidamente por meio do celular e valoriza praticidade e comodidade no relacionamento com empresas.
+
+**Objetivos:**
+- Encontrar informações sobre a barbearia com facilidade.
+- Acompanhar novidades e promoções.
+- Entrar em contato com rapidez quando necessário.
+
+**Dores:**
+- Dificuldade em localizar informações atualizadas.
+- Comunicação descentralizada em diversos canais.
+- Pouca praticidade para acompanhar serviços e novidades.
 ## Histórias de Usuários
 
-Com base na análise das personas forma identificadas as seguintes histórias de usuários:
+# Histórias de Usuário
 
-|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
-|--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
+As histórias de usuário foram elaboradas a partir da análise das personas identificadas para a Barbearia Seu Mustache, buscando representar as principais necessidades dos usuários em relação à solução proposta.
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
+## Gestão da Barbearia
 
+| EU COMO... | QUERO/PRECISO... | PARA... |
+|------------|------------------|----------|
+| Proprietário | Cadastrar clientes | Manter as informações organizadas e acessíveis |
+| Proprietário | Registrar os atendimentos realizados | Acompanhar os serviços prestados pela barbearia |
+| Proprietário | Cadastrar os serviços oferecidos | Manter atualizado o portfólio de serviços |
+| Proprietário | Consultar relatórios gerenciais | Acompanhar o desempenho do negócio |
+| Proprietário | Visualizar indicadores da barbearia | Apoiar a tomada de decisões |
+
+## Atendimento e Operação
+
+| EU COMO... | QUERO/PRECISO... | PARA... |
+|------------|------------------|----------|
+| Barbeiro | Consultar informações dos clientes | Realizar um atendimento mais eficiente |
+| Barbeiro | Visualizar os serviços disponíveis | Facilitar o atendimento ao cliente |
+| Barbeiro | Registrar informações dos atendimentos | Manter os dados da barbearia atualizados |
+
+## Relacionamento com Clientes
+
+| EU COMO... | QUERO/PRECISO... | PARA... |
+|------------|------------------|----------|
+| Cliente | Consultar informações da barbearia | Conhecer horários, localização e formas de contato |
+| Cliente | Visualizar os serviços oferecidos | Escolher o serviço desejado |
+| Cliente | Acompanhar promoções e novidades | Ficar informado sobre oportunidades oferecidas pela barbearia |
+| Cliente | Entrar em contato com a barbearia facilmente | Esclarecer dúvidas e obter informações rapidamente |
 > **Links Úteis**:
 > - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
 > - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
@@ -44,48 +108,46 @@ Apresente aqui as histórias de usuário que são relevantes para o projeto de s
 
 ## Requisitos
 
-As tabelas que se seguem apresentam os requisitos funcionais e não funcionais que detalham o escopo do projeto. Para determinar a prioridade de requisitos, aplicar uma técnica de priorização de requisitos e detalhar como a técnica foi aplicada.
+# Requisitos do Projeto
 
-### Requisitos Funcionais
+Para definir a prioridade dos requisitos foi utilizada a técnica **MoSCoW**, considerando a importância de cada funcionalidade para atender às necessidades da Barbearia Seu Mustache. Os requisitos classificados como alta prioridade são indispensáveis para o funcionamento da solução, enquanto os de média e baixa prioridade agregam valor, mas não comprometem o objetivo principal do sistema.
 
-|ID    | Descrição do Requisito  | Prioridade |
-|------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | 
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA |
+## Requisitos Funcionais
 
-### Requisitos não Funcionais
+| ID | Descrição do Requisito | Prioridade |
+|------|-------------------------|------------|
+| RF-001 | Permitir o cadastro e gerenciamento de clientes. | ALTA |
+| RF-002 | Permitir o cadastro e gerenciamento dos serviços oferecidos pela barbearia. | ALTA |
+| RF-003 | Permitir o registro de atendimentos realizados. | ALTA |
+| RF-004 | Exibir informações institucionais da barbearia, como endereço, contato e horários de funcionamento. | ALTA |
+| RF-005 | Permitir a divulgação de promoções, novidades e serviços. | MÉDIA |
+| RF-006 | Permitir a consulta do histórico de atendimentos dos clientes. | MÉDIA |
+| RF-007 | Gerar relatórios gerenciais sobre clientes e serviços realizados. | MÉDIA |
+| RF-008 | Disponibilizar painel com indicadores básicos para acompanhamento do negócio. | BAIXA |
 
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+## Requisitos Não Funcionais
 
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
+| ID | Descrição do Requisito | Prioridade |
+|------|-------------------------|------------|
+| RNF-001 | O sistema deve possuir interface responsiva para utilização em computadores, tablets e smartphones. | ALTA |
+| RNF-002 | O sistema deve apresentar navegação simples e intuitiva. | ALTA |
+| RNF-003 | O tempo de resposta das operações do sistema deve ser inferior a 3 segundos. | MÉDIA |
+| RNF-004 | O sistema deve garantir a segurança e integridade dos dados cadastrados. | ALTA |
+| RNF-005 | O sistema deve estar disponível através da internet utilizando navegadores modernos. | MÉDIA |
+| RNF-006 | O sistema deve permitir manutenção e atualização sem comprometer os dados existentes. | BAIXA |
 
 ## Restrições
 
-O projeto está restrito pelos itens apresentados na tabela a seguir.
+# Restrições do Projeto
 
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+As principais restrições identificadas para o desenvolvimento da solução estão apresentadas na tabela a seguir.
 
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
+| ID | Restrição |
+|----|-----------|
+| RE-001 | O projeto deverá ser entregue até o final do semestre letivo da disciplina. |
+| RE-002 | Não será desenvolvido um módulo de backend, limitando a aplicação a funcionalidades que possam ser implementadas sem processamento em servidor próprio. |
+| RE-003 | O desenvolvimento será realizado pelos integrantes do grupo, dentro da carga horária disponível para o projeto. |
+| RE-004 | A solução deverá utilizar tecnologias compatíveis com os conhecimentos adquiridos durante o curso. |
+| RE-005 | O escopo do projeto ficará restrito às necessidades da Barbearia Seu Mustache identificadas durante o levantamento de requisitos. |
 
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
+Essas restrições definem os limites técnicos, acadêmicos e operacionais do projeto, servindo como referência para as decisões de desenvolvimento e para o planejamento das funcionalidades da solução.
