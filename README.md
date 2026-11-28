@@ -24,7 +24,10 @@ Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo de
 Front (HTML/CSS/JS puro) e backend em Node.js com banco SQLite embutido. Sem npm install: não há dependências externas.
 
 Requisito: Node 22.13 ou mais novo (node -v).
+
 Rodar
+
+
 npm start
 
 
