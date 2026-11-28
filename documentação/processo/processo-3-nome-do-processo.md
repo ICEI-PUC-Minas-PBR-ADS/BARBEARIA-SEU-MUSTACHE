@@ -1,77 +1,60 @@
-### 3.3.1 Processo 3 – NOME DO PROCESSO
+### 3.3.3 Processo 3 – Controle Financeiro (AS-IS)
 
-_Apresente aqui uma descrição detalhada do processo, informando onde ele acontece, quem participa, início, fim, tarefas e produtos do processo._
+Este processo descreve como o controle financeiro da Barbearia Seu Mustache é conduzido atualmente, baseado em anotações manuais em caderno e controles informais. Participam do fluxo o **Cliente** e o **Financeiro (Barbeiro/Responsável)**. O processo inicia-se após a realização do atendimento e pagamento por parte do cliente, passando pelo registro manual do valor recebido, controle informal de despesas e tentativa manual de fechamento e prestação de contas do período.
 
-_Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN._
+##### 3.3.3.1 Modelagem BPMN
 
-##### 3.3.1.1 Modelagem BPMN
+![BPMN 3 - Controle Financeiro AS-IS](../imagem/bpmn-3-financeiro-as-is.png.png "Modelo BPMN do Processo 3 - AS-IS.")
 
-![Exemplo de um Modelo BPMN do PROCESSO 1](../images/process.png "Modelo BPMN do Processo 1.")
-
-##### 3.3.1.2 Detalhamento das atividades do usuário (user tasks)
+##### 3.3.3.2 Detalhamento das atividades do usuário (user tasks)
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 1._ 
-_Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+**Realiza atendimento**
 
-_Os tipos de dados a serem utilizados são:_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| servico_realizado | Caixa de texto | Serviço executado pelo barbeiro | - |
 
-_* **Área de texto** - campo texto de múltiplas linhas_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Finalizar atendimento | Efetua pagamento | default |
 
-_* **Caixa de texto** - campo texto de uma linha_
+**Efetua pagamento**
 
-_* **Número** - campo numérico_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| valor_pago | Número | Formato monetário (R$); maior que zero | - |
+| meio_pagamento | Seleção única | Dinheiro, Pix ou Cartão | - |
 
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Realizar pagamento | Registra pagamento / Recebe comprovante | default |
 
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
+**Registra pagamento e Barbeiro registra o atendimento**
 
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| data_atendimento | Data | Anotado manualmente em caderno | Data atual |
+| descricao_anotacao | Área de texto | Registro manual sujeito a esquecimento ou perda | - |
+| valor_recebido | Número | Formato monetário (R$) | - |
 
-_* **Imagem** - campo contendo uma imagem_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Anotar no caderno | Controla valor | default |
 
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
+**Controla valor e Realiza prestação de contas**
 
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| total_entradas | Número | Soma manual das anotações do período | 0,00 |
+| total_saidas | Número | Soma manual das despesas pagas (aluguel, luz, internet) | 0,00 |
+| saldo_estimado | Número | Cálculo manual sem indicadores gerenciais | 0,00 |
 
-_* **Arquivo** - campo de upload de documento_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Fechar contas do mês | Fim do Processo 3 | default |
 
-_* **Link** - campo que armazena uma URL_
+##### 3.3.3.3 Wireframes (user tasks)
 
-_* **Tabela** - campo formado por uma matriz de valores_
-
-
-**Nome da atividade 1**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
-
-
-**Nome da atividade 2**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-##### 3.3.1.3 Wireframes (user tasks) 
-
-
-
+*Processo atual (AS-IS) realizado manualmente em caderno físico e comprovantes avulsos, sem interface informatizada.*
