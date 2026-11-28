@@ -13,12 +13,12 @@ A partir do levantamento realizado com o responsável pelo negócio, foram mapea
 1. **Divulgação e Captação de Clientes (AS-IS):** A atração de novos clientes depende exclusivamente de publicações esporádicas no Instagram (muitas vezes feitas sem estratégia de conteúdo definida) e do boca a boca. Quando um cliente conhece a barbearia e demonstra interesse, ele precisa acessar diretamente o aplicativo externo para consultar horários e agendar o serviço. Esse fluxo não possui nenhuma etapa de registro sistemático que permita identificar como o cliente conheceu o estabelecimento ou medir o retorno das divulgações. Além disso, em casos de faltas ou cancelamentos de última hora, a tentativa manual de preencher o horário vago frequentemente falha, gerando ociosidade.
 2. **Controle Financeiro (AS-IS):** O acompanhamento das receitas e despesas é feito de forma informal, combinando anotações manuais em caderno e controles mantidos "de cabeça" pelo responsável. Após o atendimento e o pagamento do cliente, o barbeiro anota o valor recebido e registra manualmente as despesas operacionais (como aluguel, energia e internet). A ausência de um sistema centralizado exige esforço manual para consolidar os números ao final do mês, dificulta o cálculo preciso do lucro líquido e impede a visualização rápida de indicadores como ticket médio, faturamento por profissional ou serviços mais rentáveis.
 
+
 #### Diagrama BPMN 1 — Divulgação e Captação de Clientes (AS-IS)
-![BPMN 1 - Divulgação e Captação AS-IS](images/bpmn-1-divulgacao-as-is.png)
+![BPMN 1 - Divulgação e Captação AS-IS](imagem/bpmn-1-divulgacao-as-is.png)
 
 #### Diagrama BPMN 3 — Controle Financeiro (AS-IS)
-![BPMN 3 - Controle Financeiro AS-IS](images/bpmn-3-financeiro-as-is.png)
-
+![BPMN 3 - Controle Financeiro AS-IS](imagem/bpmn-3-financeiro-as-is.png.png)
 ---
 
 ### 3.2. Descrição geral da proposta (Modelagem TO BE)
@@ -35,10 +35,10 @@ Para eliminar os gargalos identificados sem gerar retrabalho na operação diár
 * **Disponibilidade de recursos:** Funcionalidades como integração com mapas interativos e links diretos para lojas de aplicativos dependem da configuração final dos dados comerciais pelo estabelecimento.
 
 #### Diagrama BPMN 2 — Divulgação e Captação de Clientes (TO-BE)
-![BPMN 2 - Divulgação e Captação TO-BE](images/bpmn-2-divulgacao-to-be.png)
+![BPMN 2 - Divulgação e Captação TO-BE](imagem/bpmn-2-divulgacao-to-be.png)
 
 #### Diagrama BPMN 4 — Controle Financeiro (TO-BE)
-![BPMN 4 - Controle Financeiro TO-BE](images/bpmn-4-financeiro-to-be.png)
+![BPMN 4 - Controle Financeiro TO-BE](imagem/bpmn-4-financeiro-to-be.png.png)
 ---
 
 ### 3.3. Modelagem dos processos
