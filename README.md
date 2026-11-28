@@ -46,7 +46,7 @@ npm start
 
 # Código
 
-<li><a href="src/README.md"> Código Fonte</a></li>
+<li><a href="código-fonte/seu-mustache"> Código Fonte</a></li>
 
 # Apresentação
 
