@@ -1,77 +1,62 @@
-### 3.3.1 Processo 2 – NOME DO PROCESSO
+### 3.3.2 Processo 2 – Divulgação e Captação de Clientes (TO-BE)
 
-_Apresente aqui uma descrição detalhada do processo, informando onde ele acontece, quem participa, início, fim, tarefas e produtos do processo._
+Este processo representa o fluxo proposto com a implantação da plataforma web institucional e complementar da Barbearia Seu Mustache. Participam do processo o **Cliente**, o **Site/Sistema (Plataforma Web)** e o **Aplicativo de Agendamento**. O fluxo inicia-se quando o cliente procura uma barbearia e acessa o site público para consultar serviços, preços, profissionais e localização. Caso deseje agendar, o sistema direciona o usuário para o aplicativo oficial e, após o atendimento, registra o cliente, sua origem de captação e sua pontuação no programa de fidelidade no banco de dados.
 
-_Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN._
+##### 3.3.2.1 Modelagem BPMN
 
-##### 3.3.1.1 Modelagem BPMN
+![BPMN 2 - Divulgação e Captação TO-BE](../imagem/bpmn-2-divulgacao-to-be.png "Modelo BPMN do Processo 2 - TO-BE.")
 
-![Exemplo de um Modelo BPMN do PROCESSO 1](../images/process.png "Modelo BPMN do Processo 1.")
-
-##### 3.3.1.2 Detalhamento das atividades do usuário (user tasks)
+##### 3.3.2.2 Detalhamento das atividades do usuário (user tasks)
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 1._ 
-_Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+**Cliente acessa o site**
 
-_Os tipos de dados a serem utilizados são:_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| url_site | Link | Acesso via navegador desktop ou mobile | Página Inicial |
 
-_* **Área de texto** - campo texto de múltiplas linhas_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Ver serviços / Navegar | Consultar serviços e preços | default |
+| Entrar / Cadastrar | Tela de autenticação e cadastro de cliente | - |
 
-_* **Caixa de texto** - campo texto de uma linha_
+**Consultar serviços e preços**
 
-_* **Número** - campo numérico_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| catalogo_servicos | Tabela | Exibe nome, categoria, duração (min) e valor (R$) | - |
+| barbeiros_disponiveis | Seleção única | Exibe especialidades dos profissionais da casa | - |
+| localizacao_contato | Caixa de texto | Endereço, horário de funcionamento, WhatsApp e Instagram | - |
 
-_* **Data** - campo do tipo data (dd-mm-aaaa)_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Baixar aplicativo / Agendar | Solicitar agendamento (Gateway = Sim) | default |
+| Sair do site | Fim do processo (Gateway = Não) | cancel |
 
-_* **Hora** - campo do tipo hora (hh:mm:ss)_
+**Solicitar agendamento**
 
-_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| link_aplicativo | Link | Links diretos para Google Play (Android) e App Store (iOS) | - |
+| origem_cliente | Seleção única | Instagram, Indicação, Google, Site, Passou em frente, Outro | - |
 
-_* **Imagem** - campo contendo uma imagem_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Ir para o aplicativo | Direcionar para o aplicativo | default |
 
-_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
+**Cliente agenda (escolher serviço, barbeiro, data e horário)**
 
-_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
+| **Campo** | **Tipo** | **Restrições** | **Valor default** |
+| --- | --- | --- | --- |
+| servico_escolhido | Seleção única | Obrigatório | - |
+| profissional | Seleção única | Obrigatório | - |
+| data_horario | Data e Hora | Obrigatório; somente horários livres | - |
 
-_* **Arquivo** - campo de upload de documento_
+| **Comandos** | **Destino** | **Tipo** |
+| --- | --- | --- |
+| Confirmar reserva | Atendimento | default |
 
-_* **Link** - campo que armazena uma URL_
+##### 3.3.2.3 Wireframes (user tasks)
 
-_* **Tabela** - campo formado por uma matriz de valores_
-
-
-**Nome da atividade 1**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
-
-
-**Nome da atividade 2**
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-##### 3.3.1.3 Wireframes (user tasks) 
-
-
-
+As interfaces correspondentes às atividades deste processo (Tela Inicial, Catálogo de Serviços, Nossos Barbeiros, Página do Aplicativo e Cadastro/Login do Cliente) estão detalhadas na seção [6. Interface do Sistema](../6-Interface-Sistema.md).
