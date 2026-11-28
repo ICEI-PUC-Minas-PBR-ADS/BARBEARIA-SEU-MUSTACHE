@@ -45,10 +45,10 @@ Para eliminar os gargalos identificados sem gerar retrabalho na operação diár
 
 Como o escopo do projeto abrange o mapeamento comparativo (situação atual vs. situação proposta) de dois macroprocessos da barbearia, a estrutura de detalhamento está organizada nos quatro modelos abaixo:
 
-[PROCESSO 1 - Divulgação e Captação de Clientes (AS-IS)](./processos/processo-1-divulgacao-e-captacao-as-is.md "Detalhamento do Processo 1 - AS-IS.")
+[PROCESSO 1 - Divulgação e Captação de Clientes (AS-IS)](./processo/processo-1-divulgacao-e-captacao-as-is.md "Detalhamento do Processo 1 - AS-IS.")
 
-[PROCESSO 2 - Divulgação e Captação de Clientes (TO-BE)](./processos/processo-2-divulgacao-e-captacao-to-be.md "Detalhamento do Processo 2 - TO-BE.")
+[PROCESSO 2 - Divulgação e Captação de Clientes (TO-BE)](./processo/processo-2-divulgacao-e-captacao-to-be.md "Detalhamento do Processo 2 - TO-BE.")
 
-[PROCESSO 3 - Controle Financeiro (AS-IS)](./processos/processo-3-controle-financeiro-as-is.md "Detalhamento do Processo 3 - AS-IS.")
+[PROCESSO 3 - Controle Financeiro (AS-IS)](./processo/processo-3-controle-financeiro-as-is.md "Detalhamento do Processo 3 - AS-IS.")
 
-[PROCESSO 4 - Controle Financeiro (TO-BE)](./processos/processo-4-controle-financeiro-to-be.md "Detalhamento do Processo 4 - TO-BE.")
+[PROCESSO 4 - Controle Financeiro (TO-BE)](./processo/processo-4-controle-financeiro-to-be.md "Detalhamento do Processo 4 - TO-BE.")
